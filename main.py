@@ -1,5 +1,6 @@
 from gpiozero import Button
 import asyncio
+import optical_utils
 from optical_utils import TrayStatus, detect_tray
 import vlc_utils
 
@@ -25,6 +26,7 @@ def back():
 
 def eject():
     print("Eject pressed")
+    optical_utils.eject_disc()
 
 btn_play_pause.when_pressed = play_pause
 btn_skip.when_pressed = skip

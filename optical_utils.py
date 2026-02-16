@@ -27,3 +27,7 @@ def detect_tray():
     rv = fcntl.ioctl(fd, 0x5326)
     os.close(fd)
     return TrayStatus(rv)
+
+
+def eject_disc():
+    os.system("eject cdrom")
