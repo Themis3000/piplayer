@@ -1,15 +1,14 @@
 import vlc
 from gpiozero import Button
-from signal import pause
 import asyncio
-import optical_utils
+from optical_utils import TrayStatus, detect_tray
 
 btn_play_pause = Button(12, bounce_time=0.1)
 btn_skip = Button(5, bounce_time=0.1)
 btn_back = Button(6, bounce_time=0.1)
 btn_eject = Button(13, bounce_time=0.1)
 
-drive_status = optical_utils.TrayStatus.NO_DISK
+drive_status = detect_tray()
 
 # instance = vlc.Instance()
 # player = instance.media_player_new()
@@ -36,9 +35,14 @@ btn_eject.when_pressed = eject
 
 async def drive_check():
     global drive_status
+    last_status = TrayStatus.NO_DISK
     while True:
-        drive_status = optical_utils.detect_tray()
+        drive_status = detect_tray()
+        if last_status != TrayStatus.DISK_IN_TRY and drive_status == TrayStatus.DISK_IN_TRY:
+            play_pause()
+
         await asyncio.sleep(1)
+        last_status = drive_status
 
 loop = asyncio.new_event_loop()
 loop.create_task(drive_check())
