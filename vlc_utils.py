@@ -1,6 +1,6 @@
 import vlc
 
-instance = vlc.Instance()
+instance = vlc.Instance("--disc-caching=10000")
 player = instance.media_player_new()
 player.audio_set_volume(30)
 list_player = instance.media_list_player_new()
@@ -11,17 +11,22 @@ def start_disk_playback():
     media_list = instance.media_list_new()
     media_list.add_media(tracks)
     list_player.set_media_list(media_list)
-    # Should increase decoder buffer to 1000ms.
-    tracks.add_option("--imem-pts-delay=1000")
     list_player.play()
 
 
 def stop_disk_playback():
-    player.stop()
+    list_player.stop()
 
 
 def pause_play_playback():
     if player.get_state() == vlc.State.Playing:
-        player.pause()
+        list_player.pause()
     else:
-        player.play()
+        list_player.play()
+
+def skip_track():
+    list_player.next()
+
+
+def back_track():
+    list_player.previous()
