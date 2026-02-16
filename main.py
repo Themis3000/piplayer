@@ -35,7 +35,7 @@ btn_eject.when_pressed = eject
 
 async def drive_check():
     global drive_status
-    last_status = TrayStatus.NO_DISK
+    last_status = drive_status
     while True:
         drive_status = detect_tray()
         if last_status != TrayStatus.DISK_IN_TRY and drive_status == TrayStatus.DISK_IN_TRY:
