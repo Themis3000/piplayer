@@ -26,6 +26,7 @@ def back():
 
 def eject():
     print("Eject pressed")
+    vlc_utils.stop_disk_playback()
     optical_utils.eject_disc()
 
 btn_play_pause.when_pressed = play_pause
