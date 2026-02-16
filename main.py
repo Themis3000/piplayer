@@ -1,7 +1,7 @@
 from gpiozero import Button
 import asyncio
 from optical_utils import TrayStatus, detect_tray
-from vlc_utils import start_disk_playback, stop_disk_playback
+from vlc_utils import start_disk_playback, stop_disk_playback, pause_play_playback
 
 btn_play_pause = Button(12, bounce_time=0.1)
 btn_skip = Button(5, bounce_time=0.1)
@@ -13,6 +13,7 @@ drive_status = detect_tray()
 
 def play_pause():
     print("Play/pause pressed")
+    pause_play_playback()
 
 def skip():
     print("Skip pressed")

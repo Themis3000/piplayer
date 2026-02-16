@@ -18,3 +18,10 @@ def start_disk_playback():
 
 def stop_disk_playback():
     player.stop()
+
+
+def pause_play_playback():
+    if player.get_state() == vlc.State.Playing:
+        player.pause()
+    else:
+        player.play()
