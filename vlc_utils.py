@@ -1,8 +1,8 @@
 import vlc
 
-instance = vlc.Instance("--disc-caching=10000")
+instance = vlc.Instance("--disc-caching=10000 --alsa-audio-device hw:1")
 player = instance.media_player_new()
-player.audio_set_volume(30)
+player.audio_set_volume(100)
 list_player = instance.media_list_player_new()
 list_player.set_media_player(player)
 

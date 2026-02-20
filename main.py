@@ -36,6 +36,8 @@ btn_eject.when_pressed = eject
 
 async def drive_check():
     global drive_status
+    if drive_status == TrayStatus.DISK_IN_TRY:
+        vlc_utils.start_disk_playback()
     last_status = drive_status
     while True:
         drive_status = optical_utils.detect_tray()
