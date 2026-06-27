@@ -4,10 +4,10 @@ import optical_utils
 from optical_utils import TrayStatus
 import vlc_utils
 
-btn_play_pause = Button(12, bounce_time=0.1)
-btn_skip = Button(5, bounce_time=0.1)
-btn_back = Button(6, bounce_time=0.1)
-btn_eject = Button(13, bounce_time=0.1)
+btn_play_pause = Button(6, bounce_time=0.1)
+btn_skip = Button(13, bounce_time=0.1)
+btn_back = Button(5, bounce_time=0.1)
+btn_eject = Button(12, bounce_time=0.1)
 
 drive_status = optical_utils.detect_tray()
 
